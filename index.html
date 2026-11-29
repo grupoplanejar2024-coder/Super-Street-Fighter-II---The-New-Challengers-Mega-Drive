@@ -61,7 +61,6 @@
             -webkit-user-drag: none;
         }
 
-        /* Borda de espessura / relevo do estojo */
         .cover-3d::before {
             content: "";
             position: absolute;
@@ -72,7 +71,6 @@
             pointer-events: none;
         }
 
-        /* Reflexo de luz dinâmico (gloss) */
         .cover-glare {
             position: absolute;
             inset: 0;
@@ -130,7 +128,7 @@
             </div>
 
             <p class="description">
-                Entre no torneio mundial com o elenco clássico e quatro novos lutadores — Cammy, T. Hawk, Fei Long e Dee Jay — em combates intensos e golpes especiais icónicos.
+                Entre no torneio mundial com o elenco clássico e quatro novos lutadores — Cammy, T. Hawk, Fei Long e Dee Jay — em combates intensos e golpes especiais icônicos.
             </p>
 
             <div class="details">
@@ -153,7 +151,7 @@
             const card = document.getElementById('cover-3d');
             if (!scene || !card) return;
 
-            const maxTilt = 16; // graus de inclinação
+            const maxTilt = 16;
 
             function updateTilt(clientX, clientY) {
                 const rect = scene.getBoundingClientRect();
@@ -191,7 +189,12 @@
             scene.addEventListener('pointercancel', resetTilt);
         })();
 
+        let jogoIniciado = false;
+
         function iniciarJogo() {
+            if (jogoIniciado) return;
+            jogoIniciado = true;
+
             document.getElementById('top-header').style.display = 'none';
             document.getElementById('game-card').style.display = 'none';
             document.getElementById('game-container').style.display = 'block';
@@ -199,14 +202,19 @@
             window.EJS_player = '#game';
             window.EJS_core = 'segaMD';
             window.EJS_gameName = 'Super Street Fighter II';
-            window.EJS_gameUrl = 'Super%20Street%20Fighter%20II%20-%20The%20New%20Challengers%20(U)%20%5Bb2%5D.bin';
+            // Certifique-se de que o arquivo ssf2.bin exista na mesma pasta deste HTML
+            window.EJS_gameUrl = 'ssf2.bin';
             window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+            window.EJS_startOnLoaded = true;
+            window.EJS_virtualGamepadSettings = {
+                enabled: true
+            };
 
             const script = document.createElement('script');
             script.src = 'https://cdn.emulatorjs.org/stable/data/loader.js';
+            script.async = true;
             document.body.appendChild(script);
         }
     </script>
-
 </body>
 </html>
